@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Slow Climbing — weekly climbing links</title>
+    <meta name="description" content="A weekly roundup of climbing videos, articles, community posts, and podcasts.">
+    <link rel="stylesheet" href="/static/site.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="/">Slow Climbing</a>
+        <a class="nav-link" href="#latest">Latest links</a>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Weekly climbing signal</p>
+        <h1>The best climbing links, collected slowly.</h1>
+        <p class="lede">
+          Videos, articles, news, community posts, and podcasts from the climbing world.
+          Curated into a clean weekly email.
+        </p>
+
+        {% if subscribed %}
+          <p class="notice success">You're in. Check your inbox for Buttondown confirmation.</p>
+        {% elif already_subscribed %}
+          <p class="notice success">You're already subscribed — no action needed.</p>
+        {% elif error %}
+          <p class="notice error">{{ error }}</p>
+        {% endif %}
+
+        <form class="signup" action="/subscribe" method="post">
+          <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="microcopy">No spam. One concise issue per week.</p>
+      </section>
+
+      <section class="merch" aria-labelledby="merch-title">
+        <div class="merch-copy">
+          <p class="eyebrow">Merch</p>
+          <h2 id="merch-title">Get the merch</h2>
+          <p>
+            Shirts, stickers, and slow-climbing goods are coming soon.
+            Not a dyno guy? Same.
+          </p>
+          <a class="coming-soon" href="#" aria-disabled="true">Coming soon</a>
+        </div>
+        {% if merch_image_exists %}
+          <img
+            class="merch-image"
+            src="/static/merch-coming-soon.jpg"
+            alt="Slow Climbing merch preview"
+          >
+        {% else %}
+          <div class="merch-placeholder" role="img" aria-label="Slow Climbing merch preview coming soon">
+            <span>Merch image</span>
+            <strong>Coming soon</strong>
+            <small>Save the preview as app/static/merch-coming-soon.jpg</small>
+          </div>
+        {% endif %}
+      </section>
+
+      <section id="latest" class="latest">
+        <div class="section-heading">
+          <p class="eyebrow">Fresh from the sources</p>
+          <h2>Latest links</h2>
+        </div>
+
+        {% if latest_items %}
+          <div class="items">
+            {% for item in latest_items %}
+              <article class="item">
+                <div class="item-meta">
+                  <span class="pill">{{ item.category }}</span>
+                  <span>{{ item.source_name }}</span>
+                  {% if item.published_at %}
+                    <span>{{ item.published_at.strftime("%b %-d") }}</span>
+                  {% endif %}
+                </div>
+                <h3><a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a></h3>
+                {% if item.summary %}
+                  <p>{{ item.summary }}</p>
+                {% endif %}
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="empty">
+            <p>No links yet. Run the ingest job to populate the latest items.</p>
+          </div>
+        {% endif %}
+      </section>
+
+      <footer class="footer">
+        <p>Slow Climbing is a weekly newsletter for climbers who want fewer tabs and better links.</p>
+      </footer>
+    </main>
+  </body>
+</html>

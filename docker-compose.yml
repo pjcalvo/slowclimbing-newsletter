@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: slowclimbing-postgres
+    environment:
+      POSTGRES_DB: slowclimbing
+      POSTGRES_USER: slowclimbing
+      POSTGRES_PASSWORD: slowclimbing
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U slowclimbing -d slowclimbing"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    profiles: ["app"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://slowclimbing:slowclimbing@db:5432/slowclimbing
+      ENABLE_SCHEDULER: "false"
+      SOURCES_FILE: sources.yaml
+      NEWSLETTER_NAME: Slow Climbing
+      NEWSLETTER_HEADER_IMAGE_URL: https://slowclimbing.fly.dev/static/merch-coming-soon.jpg
+    ports:
+      - "8000:8080"
+
+volumes:
+  postgres_data:

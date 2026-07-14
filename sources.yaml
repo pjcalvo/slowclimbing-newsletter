@@ -1,0 +1,78 @@
+# Slow Climbing content sources.
+#
+# Grouped by category: video | news | community | podcast.
+# Each entry needs a `name` and a `feed_url`. Optional `enabled: false` to skip.
+# Every feed below was verified to return valid RSS/Atom at setup time.
+#
+# YouTube tip: the feed URL is
+#   https://www.youtube.com/feeds/videos.xml?channel_id=<CHANNEL_ID>
+# To exclude Shorts/livestreams, use the long-form uploads playlist instead:
+# replace the leading "UC" of the channel ID with "UULF" and use
+#   https://www.youtube.com/feeds/videos.xml?playlist_id=UULF<rest-of-id>
+
+sources:
+  video:
+    - name: "Magnus Midtbø"
+      feed_url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC_gSotrFVZ_PiAxo3fTQVuQ"
+    - name: "EpicTV Climbing Daily"
+      feed_url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCh8s9RjA8wP930_APLKmhgg"
+    - name: "Lattice Training"
+      feed_url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCMQzIsi7kwz1_xZjqNhz9kw"
+    - name: "Hard Is Easy"
+      feed_url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCnbbOxqwPK2lfkEP3FzIf2Q"
+    - name: "Wide Boyz"
+      feed_url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCjq6e7k_pkOkrBD2Qieqxnw"
+    - name: "Adam Ondra"
+      feed_url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC8eNyF9eYwgr_K-Nl4gSHWw"
+    - name: "Emil Abrahamsson"
+      feed_url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCqiKFGkSZwrbMSfkkd2CQGg"
+    - name: "Mani the Monkey"
+      feed_url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCvkGOw5JmJ3TPdXNiEFwq6Q"
+    - name: "Mellow"
+      feed_url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC5jRwTUqG15l-BcqQHbVFtA"
+    - name: "Dave MacLeod"
+      feed_url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCRa1axD7ZoOKytHD2jeIe7g"
+    - name: "Bouldering Bobat"
+      feed_url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCIRjdHLsHq6xdtAHAmoueqg"
+
+  news:
+    - name: "Gripped"
+      feed_url: "https://gripped.com/feed/"
+    - name: "Climbing"
+      feed_url: "https://www.climbing.com/feed/"
+    - name: "Alpinist"
+      feed_url: "https://www.alpinist.com/feed/"
+    - name: "ExplorersWeb"
+      feed_url: "https://explorersweb.com/feed/"
+    - name: "Climbing Business Journal"
+      feed_url: "https://www.climbingbusinessjournal.com/feed/"
+
+  community:
+    - name: "r/climbing"
+      feed_url: "https://www.reddit.com/r/climbing/.rss"
+    - name: "r/bouldering"
+      feed_url: "https://www.reddit.com/r/bouldering/.rss"
+    - name: "r/climbharder"
+      feed_url: "https://www.reddit.com/r/climbharder/.rss"
+    - name: "r/tradclimbing"
+      feed_url: "https://www.reddit.com/r/tradclimbing/.rss"
+    - name: "r/alpinism"
+      feed_url: "https://www.reddit.com/r/alpinism/.rss"
+    - name: "r/Mountaineering"
+      feed_url: "https://www.reddit.com/r/Mountaineering/.rss"
+
+  podcast:
+    - name: "The Enormocast"
+      feed_url: "https://enormocast.com/feed/podcast/"
+    - name: "The Nugget Climbing Podcast"
+      feed_url: "https://feeds.simplecast.com/MEQMD_g6"
+    - name: "The TrainingBeta Podcast"
+      feed_url: "https://feed.podbean.com/trainingbeta/feed.xml"
+    - name: "The Power Company Climbing Podcast"
+      feed_url: "https://feed.podbean.com/powercompanyclimbing/feed.xml"
+    - name: "The Careless Talk Climbing Podcast"
+      feed_url: "https://rss.buzzsprout.com/1996606.rss"
+    - name: "Climbing Gold"
+      feed_url: "https://feeds.megaphone.fm/climbinggold"
+    - name: "For the Love of Climbing"
+      feed_url: "https://feeds.blubrry.com/feeds/fortheloveofclimbing.xml"

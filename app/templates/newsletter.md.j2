@@ -1,0 +1,24 @@
+{% if header_image_url %}
+![{{ newsletter_name }}]({{ header_image_url }})
+
+{% endif %}
+# {{ title }}
+
+Your weekly roundup of the best in climbing.
+
+{% for section in sections %}
+## {{ section.heading }}
+
+{% for item in section['items'] %}
+**[{{ item.title }}]({{ item.url }})**
+{{ item.source_name }}{% if item.published_at %} · {{ item.published_at.strftime("%b %-d") }}{% endif %}
+{% if item.summary %}
+
+{{ item.summary }}
+{% endif %}
+
+{% endfor %}
+{% endfor %}
+---
+
+You're receiving this because you subscribed to {{ newsletter_name }}.
